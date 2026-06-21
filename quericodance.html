@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Que Rico Dance · Salsa y Bachata en Barcelona</title>
+<meta name="description" content="Escuela de salsa y bachata en Barcelona. Aprende a bailar, desconecta de la rutina y haz amigos. Reserva tu primera clase gratis con Karen y Gabriel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;0,9..144,900;1,9..144,500;1,9..144,900&family=Outfit:wght@300;400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --noche:#1B0911;--noche-2:#250C18;--vino:#3A0F24;
+    --fuego:#FF5A3C;--coral:#FF6E4F;--rosa:#FF2E78;--oro:#F4B860;
+    --crema:#FCEFE3;--crema-soft:#E7CFC2;--line:rgba(252,239,227,.14);
+    --grad-calor:linear-gradient(108deg,var(--fuego),var(--rosa) 70%);
+    --grad-oro:linear-gradient(108deg,var(--oro),var(--fuego));
+    --r:18px;--maxw:1180px;--ease:cubic-bezier(.22,.61,.36,1);
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+  body{background:var(--noche);color:var(--crema);font-family:'Outfit',system-ui,sans-serif;font-weight:300;line-height:1.6;overflow-x:hidden;-webkit-font-smoothing:antialiased}
+  ::selection{background:var(--rosa);color:#fff}
+  a{color:inherit;text-decoration:none}
+  img{display:block;max-width:100%}
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+  h1,h2,h3{font-family:'Fraunces',serif;font-weight:900;line-height:1.02;letter-spacing:-.02em}
+  .display{font-size:clamp(3rem,10vw,7.5rem)}
+  .eyebrow{font-family:'DM Mono',monospace;font-weight:500;font-size:.74rem;letter-spacing:.32em;text-transform:uppercase;color:var(--oro);display:inline-flex;align-items:center;gap:.7em}
+  .eyebrow::before{content:"";width:34px;height:1px;background:var(--oro);opacity:.7}
+  .lead{font-size:clamp(1.05rem,2vw,1.32rem);color:var(--crema-soft);font-weight:300;max-width:54ch}
+
+  .count{display:inline-flex;gap:.55rem;font-family:'DM Mono',monospace;align-items:center}
+  .count .b{width:2.5rem;height:2.5rem;display:grid;place-items:center;border-radius:50%;border:1px solid var(--line);font-size:1rem;color:var(--crema-soft);transition:all .25s var(--ease);position:relative}
+  .count .b.rest{border:1px dashed rgba(252,239,227,.22);color:rgba(252,239,227,.3);font-size:.8rem}
+  .count .b.on{background:var(--grad-calor);border-color:transparent;color:#fff;box-shadow:0 0 26px rgba(255,46,120,.55);transform:translateY(-3px) scale(1.06)}
+
+  header{position:fixed;inset:0 0 auto 0;z-index:60;transition:background .4s var(--ease),border-color .4s var(--ease),backdrop-filter .4s;border-bottom:1px solid transparent}
+  header.scrolled{background:rgba(27,9,17,.78);backdrop-filter:blur(14px);border-bottom-color:var(--line)}
+  .nav{display:flex;align-items:center;justify-content:space-between;height:74px}
+  .brand{display:flex;align-items:center;gap:.5rem;min-width:0}
+  .logo{height:42px;width:auto;max-width:210px;display:block;object-fit:contain}
+  .brand-fallback{display:none;align-items:center;gap:.5rem;font-family:'Fraunces',serif;font-weight:900;font-size:1.32rem;letter-spacing:-.02em;white-space:nowrap}
+  .brand .dot{width:9px;height:9px;border-radius:50%;background:var(--grad-calor);box-shadow:0 0 14px var(--rosa)}
+  .nav-right{display:flex;align-items:center;gap:1.3rem}
+  .menu{display:flex;gap:2rem;align-items:center;font-size:.95rem;font-weight:400}
+  .menu a{color:var(--crema-soft);transition:color .2s}
+  .menu a:hover{color:var(--crema)}
+  .langs{display:flex;gap:.4rem;align-items:center}
+  .flag{background:none;border:none;padding:0;cursor:pointer;width:30px;height:21px;border-radius:5px;overflow:hidden;line-height:0;display:block;opacity:1;filter:none;box-shadow:0 0 0 1px rgba(252,239,227,.25);transition:transform .18s var(--ease),box-shadow .18s var(--ease)}
+  .flag svg{width:100%;height:100%;display:block}
+  .flag:hover{transform:translateY(-1px) scale(1.05)}
+  .flag.active{box-shadow:0 0 0 2px var(--oro),0 3px 10px rgba(0,0,0,.45)}
+  .btn{font-family:'Outfit',sans-serif;font-weight:600;font-size:.95rem;padding:.72rem 1.4rem;border-radius:100px;display:inline-flex;align-items:center;gap:.5rem;background:var(--grad-calor);color:#fff;border:none;cursor:pointer;transition:transform .25s var(--ease),box-shadow .25s var(--ease);box-shadow:0 8px 30px rgba(255,46,120,.32)}
+  .btn:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(255,46,120,.5)}
+  .btn.ghost{background:transparent;border:1px solid var(--line);color:var(--crema);box-shadow:none}
+  .btn.ghost:hover{border-color:var(--coral);background:rgba(255,110,79,.08)}
+  .burger{display:none;background:none;border:none;color:var(--crema);cursor:pointer;flex-direction:column;gap:5px;padding:8px}
+  .burger span{width:24px;height:2px;background:var(--crema);border-radius:2px;transition:.3s}
+
+  .hero{position:relative;min-height:100svh;display:flex;align-items:center;padding:120px 0 70px;overflow:hidden}
+  .spot{position:absolute;border-radius:50%;filter:blur(70px);opacity:.55;pointer-events:none}
+  .spot.a{width:520px;height:520px;background:radial-gradient(circle,var(--rosa),transparent 65%);top:-120px;right:-90px;animation:float1 14s ease-in-out infinite}
+  .spot.b{width:460px;height:460px;background:radial-gradient(circle,var(--fuego),transparent 65%);bottom:-160px;left:-120px;animation:float2 18s ease-in-out infinite}
+  .spot.c{width:300px;height:300px;background:radial-gradient(circle,var(--oro),transparent 70%);top:40%;left:45%;opacity:.28;animation:float1 22s ease-in-out infinite}
+  @keyframes float1{0%,100%{transform:translate(0,0)}50%{transform:translate(-30px,30px)}}
+  @keyframes float2{0%,100%{transform:translate(0,0)}50%{transform:translate(40px,-26px)}}
+  .hero .wrap{position:relative;z-index:2}
+  .hero h1{margin:.5rem 0 .2rem}
+  .hero h1 .ital{font-style:italic;font-weight:500;background:var(--grad-oro);-webkit-background-clip:text;background-clip:text;color:transparent;display:inline-block}
+  .hero .lead{margin:1.6rem 0 2.2rem}
+  .hero-cta{display:flex;gap:1rem;flex-wrap:wrap;align-items:center}
+  .hero-count{margin-top:3.2rem;display:flex;align-items:center;gap:1.4rem;flex-wrap:wrap}
+  .hero-count .lbl{font-family:'DM Mono',monospace;font-size:.72rem;letter-spacing:.2em;text-transform:uppercase;color:rgba(252,239,227,.45)}
+  .scroll-hint{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;color:rgba(252,239,227,.4);display:flex;flex-direction:column;align-items:center;gap:.6rem}
+  .scroll-hint .ln{width:1px;height:34px;background:linear-gradient(var(--coral),transparent);animation:slide 1.8s ease-in-out infinite}
+  @keyframes slide{0%,100%{opacity:.3;transform:scaleY(.6)}50%{opacity:1;transform:scaleY(1)}}
+
+  .stats{border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stats .wrap{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--line)}
+  .stat{background:var(--noche);padding:2.2rem 1.4rem;text-align:center}
+  .stat .n{font-family:'Fraunces',serif;font-weight:900;font-size:clamp(1.8rem,4vw,2.7rem);background:var(--grad-oro);-webkit-background-clip:text;background-clip:text;color:transparent}
+  .stat .t{font-size:.82rem;color:var(--crema-soft);margin-top:.3rem;letter-spacing:.02em}
+
+  section{padding:clamp(70px,10vw,130px) 0;position:relative}
+  .head{max-width:62ch;margin-bottom:3.4rem}
+  .head h2{font-size:clamp(2.1rem,5.5vw,3.6rem);margin:1rem 0 1.1rem}
+  .head .lead{margin:0}
+
+  .why{background:var(--noche-2)}
+  .why-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:1.6rem}
+  .card-soft{background:linear-gradient(160deg,rgba(255,110,79,.07),rgba(255,46,120,.03));border:1px solid var(--line);border-radius:var(--r);padding:2rem 1.7rem;transition:transform .4s var(--ease),border-color .4s}
+  .card-soft:hover{transform:translateY(-5px);border-color:rgba(255,110,79,.4)}
+  .card-soft .ic{font-size:1.6rem;margin-bottom:1rem;display:block}
+  .card-soft h3{font-size:1.25rem;margin-bottom:.5rem}
+  .card-soft p{font-size:.95rem;color:var(--crema-soft)}
+
+  .courses{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:1.6rem}
+  .course{position:relative;border-radius:var(--r);overflow:hidden;border:1px solid var(--line);background:var(--vino);padding:2.2rem;min-height:340px;display:flex;flex-direction:column;transition:transform .45s var(--ease);isolation:isolate}
+  .course::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;transition:opacity .45s;background:linear-gradient(160deg,rgba(255,46,120,.18),rgba(255,110,79,.06))}
+  .course:hover{transform:translateY(-6px)}
+  .course:hover::before{opacity:1}
+  .course .num{font-family:'DM Mono',monospace;font-size:.78rem;letter-spacing:.2em;color:var(--oro);margin-bottom:1.4rem}
+  .course h3{font-size:1.9rem;margin-bottom:.7rem}
+  .course .desc{font-size:.95rem;color:var(--crema-soft);margin-bottom:1.4rem;flex:1}
+  .tags{display:flex;flex-wrap:wrap;gap:.5rem}
+  .tag{font-size:.76rem;font-family:'DM Mono',monospace;padding:.34rem .8rem;border-radius:100px;border:1px solid var(--line);color:var(--crema-soft)}
+
+  .exp{background:var(--noche-2)}
+  .exp-grid{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(2rem,5vw,5rem);align-items:center}
+  .quote-big{font-family:'Fraunces',serif;font-style:italic;font-weight:500;font-size:clamp(1.5rem,3.4vw,2.4rem);line-height:1.25;color:var(--crema)}
+  .quote-big .hl{background:var(--grad-oro);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal;font-weight:900}
+  .founders{font-family:'DM Mono',monospace;font-size:.85rem;color:var(--oro);letter-spacing:.08em;margin-top:1.6rem}
+  .panel{background:var(--vino);border:1px solid var(--line);border-radius:var(--r);padding:2.4rem;position:relative;overflow:hidden}
+  .panel .spot{width:240px;height:240px;top:-80px;right:-60px;opacity:.4;background:radial-gradient(circle,var(--rosa),transparent 65%)}
+  .panel ul{list-style:none;position:relative;z-index:2}
+  .panel li{display:flex;gap:.85rem;padding:.7rem 0;font-size:.98rem;color:var(--crema-soft);border-bottom:1px solid var(--line)}
+  .panel li:last-child{border:none}
+  .panel li .ck{color:var(--coral);font-weight:700;flex-shrink:0}
+
+  .testi-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:1.4rem}
+  .testi{background:linear-gradient(160deg,rgba(255,184,96,.06),transparent);border:1px solid var(--line);border-radius:var(--r);padding:2rem 1.8rem}
+  .testi .stars{color:var(--oro);letter-spacing:.15em;margin-bottom:1rem;font-size:.9rem}
+  .testi p{font-size:1rem;color:var(--crema);line-height:1.55;margin-bottom:1.2rem}
+  .testi .who{font-family:'DM Mono',monospace;font-size:.8rem;color:var(--crema-soft)}
+
+  .steps-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.6rem;margin-top:2.4rem}
+  .step{position:relative;padding-top:1.4rem;border-top:2px solid var(--line);transition:border-color .4s}
+  .step:hover{border-top-color:var(--coral)}
+  .step .bt{width:3.2rem;height:3.2rem;border-radius:50%;display:grid;place-items:center;font-family:'DM Mono',monospace;font-size:1.4rem;font-weight:500;background:var(--grad-calor);color:#fff;margin-bottom:1.2rem;box-shadow:0 8px 24px rgba(255,46,120,.35)}
+  .step h3{font-size:1.3rem;margin-bottom:.5rem}
+  .step p{font-size:.95rem;color:var(--crema-soft)}
+
+  .final{background:linear-gradient(160deg,var(--vino),var(--noche));position:relative;overflow:hidden}
+  .final .spot.a{top:-160px;left:30%;opacity:.4}
+  .final-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(2rem,5vw,4.5rem);align-items:center;position:relative;z-index:2}
+  .final h2{font-size:clamp(2.3rem,6vw,4.2rem);margin:1rem 0 1.4rem}
+  .contact-card{background:rgba(27,9,17,.6);border:1px solid var(--line);border-radius:var(--r);padding:2.4rem;backdrop-filter:blur(6px)}
+  .contact-card .row{display:flex;gap:.9rem;align-items:flex-start;padding:.95rem 0;border-bottom:1px solid var(--line)}
+  .contact-card .row:last-of-type{border:none}
+  .contact-card .ic{color:var(--coral);font-size:1.1rem;width:1.4rem;flex-shrink:0;text-align:center}
+  .contact-card .row a,.contact-card .row span{color:var(--crema);font-size:.98rem}
+  .contact-card .lbl{font-family:'DM Mono',monospace;font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:rgba(252,239,227,.45);display:block;margin-bottom:.15rem}
+  .cta-stack{display:flex;gap:.9rem;flex-wrap:wrap;margin-top:1.8rem}
+  .btn.wapp{background:#1F2F23;border:1px solid rgba(37,211,102,.4);box-shadow:none}
+  .btn.wapp:hover{background:#25402c;border-color:#25D366}
+
+  footer{padding:3rem 0 2.4rem;border-top:1px solid var(--line);background:var(--noche)}
+  .foot{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap}
+  .foot .brand{font-size:1.1rem}
+  .foot-links{display:flex;gap:1.5rem;font-size:.88rem;color:var(--crema-soft)}
+  .foot-links a:hover{color:var(--coral)}
+  .copyright{font-family:'DM Mono',monospace;font-size:.74rem;color:rgba(252,239,227,.35);margin-top:1.6rem;text-align:center}
+
+  .reveal{opacity:0;transform:translateY(28px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .reveal.in{opacity:1;transform:none}
+
+  @media(max-width:880px){
+    .menu{display:none}
+    .burger{display:flex}
+    .menu.open{display:flex;position:absolute;top:74px;left:0;right:0;flex-direction:column;background:rgba(27,9,17,.97);backdrop-filter:blur(14px);padding:1.5rem 24px 2rem;border-bottom:1px solid var(--line);gap:1.3rem;align-items:flex-start}
+    .exp-grid,.final-grid{grid-template-columns:1fr}
+    .steps-grid{grid-template-columns:1fr}
+    .stats .wrap{grid-template-columns:1fr 1fr}
+  }
+  @media(max-width:520px){
+    .hero-count{gap:.9rem}
+    .count .b{width:2rem;height:2rem;font-size:.85rem}
+    .hero-cta .btn{width:100%;justify-content:center}
+    .nav-right{gap:.6rem}
+    .logo{height:32px;max-width:155px}
+    .brand-fallback{font-size:1.05rem}
+    .flag{width:27px;height:19px}
+    .why-grid,.testi-grid{gap:1rem}
+    .panel,.contact-card{padding:1.7rem}
+    .course{padding:1.7rem;min-height:0}
+    .head{margin-bottom:2.4rem}
+  }
+  @media(max-width:380px){
+    .nav-right{gap:.45rem}
+    .logo{height:28px;max-width:120px}
+    .flag{width:24px;height:17px;border-radius:4px}
+    .wrap{padding:0 18px}
+    .burger{padding:6px}
+  }
+  @media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}.reveal{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header id="header">
+  <div class="wrap nav">
+    <a href="#" class="brand" aria-label="Que Rico Dance - inicio">
+      <img src="logo.png" alt="Que Rico Dance" class="logo" onerror="this.style.display='none';this.parentNode.querySelector('.brand-fallback').style.display='inline-flex'">
+      <span class="brand-fallback"><span class="dot"></span>Que Rico Dance</span>
+    </a>
+    <div class="nav-right">
+      <nav class="menu" id="menu">
+        <a href="cursos.html" data-i18n="n_cursos">Cursos</a>
+        <a href="#escuela" data-i18n="n_escuela">La escuela</a>
+        <a href="#opiniones" data-i18n="n_opiniones">Opiniones</a>
+        <a href="#empezar" data-i18n="n_empezar">Cómo empezar</a>
+        <a href="#contacto" class="btn" data-i18n="n_free">Clase gratis</a>
+      </nav>
+      <div class="langs" role="group" aria-label="Idioma / Language">
+        <button class="flag" data-lang="es" aria-label="Español" title="Español"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="3" height="2" fill="#c60b1e"/><rect y=".5" width="3" height="1" fill="#ffc400"/></svg></button>
+        <button class="flag" data-lang="en" aria-label="English" title="English"><svg viewBox="0 0 60 30" preserveAspectRatio="xMidYMid slice"><clipPath id="uk-s"><path d="M0,0 v30 h60 v-30 z"/></clipPath><clipPath id="uk-t"><path d="M30,15 h30 v15 z v15 h-30 z h-30 v-15 z v-15 h30 z"/></clipPath><g clip-path="url(#uk-s)"><path d="M0,0 v30 h60 v-30 z" fill="#012169"/><path d="M0,0 L60,30 M60,0 L0,30" stroke="#fff" stroke-width="6"/><path d="M0,0 L60,30 M60,0 L0,30" clip-path="url(#uk-t)" stroke="#C8102E" stroke-width="4"/><path d="M30,0 v30 M0,15 h60" stroke="#fff" stroke-width="10"/><path d="M30,0 v30 M0,15 h60" stroke="#C8102E" stroke-width="6"/></g></svg></button>
+        <button class="flag" data-lang="fr" aria-label="Français" title="Français"><svg viewBox="0 0 3 2" preserveAspectRatio="xMidYMid slice"><rect width="1" height="2" fill="#0055A4"/><rect x="1" width="1" height="2" fill="#fff"/><rect x="2" width="1" height="2" fill="#EF4135"/></svg></button>
+      </div>
+      <button class="burger" id="burger" aria-label="Abrir menú"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+</header>
+
+<section class="hero" id="top">
+  <div class="spot a"></div><div class="spot b"></div><div class="spot c"></div>
+  <div class="wrap">
+    <span class="eyebrow reveal" data-i18n="h_eyebrow">Salsa &amp; Bachata · Barcelona</span>
+    <h1 class="display reveal" data-i18n="h_title">Aprende a bailar<br><span class="ital">como en casa.</span></h1>
+    <p class="lead reveal" data-i18n="h_lead">Una escuela de ritmos latinos donde el baile es la excusa para desconectar de la rutina, soltar el cuerpo y hacer amigos de verdad. Sin presión, sin postureo. Solo música, técnica y muy buena energía.</p>
+    <div class="hero-cta reveal">
+      <a href="#contacto" class="btn" data-i18n="h_cta1">Reserva tu clase gratis →</a>
+      <a href="cursos.html" class="btn ghost" data-i18n="h_cta2">Ver los cursos</a>
+    </div>
+    <div class="hero-count reveal">
+      <span class="lbl" data-i18n="h_beat">Siente el ritmo</span>
+      <div class="count" id="beatCount">
+        <span class="b" data-i="0">1</span><span class="b" data-i="1">2</span><span class="b" data-i="2">3</span>
+        <span class="b rest">·</span>
+        <span class="b" data-i="3">5</span><span class="b" data-i="4">6</span><span class="b" data-i="5">7</span>
+        <span class="b rest">·</span>
+      </div>
+    </div>
+  </div>
+  <div class="scroll-hint"><span data-i18n="h_scroll">Baja</span><span class="ln"></span></div>
+</section>
+
+<div class="stats">
+  <div class="wrap">
+    <div class="stat reveal"><div class="n">133K</div><div class="t" data-i18n="s1t">en nuestra comunidad</div></div>
+    <div class="stat reveal"><div class="n">+15</div><div class="t" data-i18n="s2t">nacionalidades en clase</div></div>
+    <div class="stat reveal"><div class="n">2</div><div class="t" data-i18n="s3t">estilos: salsa y bachata</div></div>
+    <div class="stat reveal"><div class="n" data-i18n="s4n">1ª</div><div class="t" data-i18n="s4t">clase siempre gratis</div></div>
+  </div>
+</div>
+
+<section class="why" id="porque">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="w_eye">Por qué bailar</span>
+      <h2 data-i18n="w_h2">El baile es la excusa. Lo que te llevas es otra cosa.</h2>
+      <p class="lead" data-i18n="w_lead">Venir a bailar es la mejor forma de cuidar tu cabeza, tu cuerpo y tu vida social a la vez. Esto es lo que pasa cuando entras por la puerta.</p>
+    </div>
+    <div class="why-grid">
+      <div class="card-soft reveal"><span class="ic">🌀</span><h3 data-i18n="w1h">Desconectas</h3><p data-i18n="w1p">Una hora en la que el móvil, el trabajo y la lista de pendientes dejan de existir. Solo tú y la música.</p></div>
+      <div class="card-soft reveal"><span class="ic">🤝</span><h3 data-i18n="w2h">Haces amigos</h3><p data-i18n="w2p">Una comunidad multicultural donde se baila, se ríe y se sale. Llegas solo/a, te vas con gente.</p></div>
+      <div class="card-soft reveal"><span class="ic">✨</span><h3 data-i18n="w3h">Ganas confianza</h3><p data-i18n="w3p">Rompes el miedo a moverte, ganas seguridad y descubres que tu cuerpo sabe más de lo que crees.</p></div>
+      <div class="card-soft reveal"><span class="ic">💪</span><h3 data-i18n="w4h">Te sientes bien</h3><p data-i18n="w4p">Salud física, mental y emocional en la misma clase. Sales con más energía de la que entraste.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cursos">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="c_eye">Nuestros cursos</span>
+      <h2 data-i18n="c_h2">Elige tu ritmo</h2>
+      <p class="lead" data-i18n="c_lead">Todas las clases están pensadas para el baile social: cómodo, progresivo y divertido. Trabajamos la pareja y también el movimiento individual. No hace falta venir acompañado/a.</p>
+    </div>
+    <div class="courses">
+      <div class="course reveal">
+        <div class="num" data-i18n="c1num">01 / Salsa</div>
+        <h3 data-i18n="c1h">Salsa en línea</h3>
+        <p class="desc" data-i18n="c1p">Estilo Los Ángeles: elegante, técnico y muy vistoso. La pareja baila sobre una línea imaginaria, con giros, decoraciones de brazos y marcación clara de los tiempos fuertes.</p>
+        <div class="tags" data-i18n="c1tags"><span class="tag">En línea</span><span class="tag">Giros</span><span class="tag">Técnica</span></div>
+      </div>
+      <div class="course reveal">
+        <div class="num" data-i18n="c2num">02 / Bachata</div>
+        <h3 data-i18n="c2h">Bachata fusión</h3>
+        <p class="desc" data-i18n="c2p">El estilo más bailado hoy. Mezcla la bachata moderna (figuras de brazos y giros) con la sensual (movimientos ondulados, respiración y cambios de peso). Ideal para empezar.</p>
+        <div class="tags" data-i18n="c2tags"><span class="tag">Moderna</span><span class="tag">Sensual</span><span class="tag">Para empezar</span></div>
+      </div>
+      <div class="course reveal">
+        <div class="num" data-i18n="c3num">03 / Lady &amp; Body</div>
+        <h3 data-i18n="c3h">Lady Style</h3>
+        <p class="desc" data-i18n="c3p">Trabajo corporal, juego de brazos y secuencias para potenciar sensualidad, feminidad y seguridad interior. Mejora tu control, tu memoria y tu propio estilo en la pista.</p>
+        <div class="tags" data-i18n="c3tags"><span class="tag">Corporal</span><span class="tag">Empoderamiento</span><span class="tag">Estilo propio</span></div>
+      </div>
+    </div>
+    <div class="reveal" style="margin-top:2.6rem">
+      <a href="cursos.html" class="btn" data-i18n="c_btn">Ver horarios, precios y matrícula →</a>
+    </div>
+  </div>
+</section>
+
+<section class="exp" id="escuela">
+  <div class="wrap exp-grid">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="e_eye">La escuela</span>
+      <p class="quote-big" style="margin-top:1.4rem" data-i18n="e_quote">Aquí no solo se enseña a bailar. Se crea <span class="hl">un lugar al que dan ganas de volver</span> cada semana.</p>
+      <p class="lead" style="margin-top:1.6rem" data-i18n="e_lead">Que Rico Dance combina el baile, la parte humana y el bienestar personal. Karen y Gabriel reciben a cada persona desde el minuto uno con un trato cercano, paciente y profesional. Su metodología es distinta a la de otras escuelas de Barcelona: se aprende con una sonrisa, y eso hace que todo entre más fácil.</p>
+      <p class="founders" data-i18n="e_found">— Karen &amp; Gabriel · fundadores y profesores</p>
+    </div>
+    <div class="panel reveal">
+      <div class="spot"></div>
+      <ul data-i18n="e_list">
+        <li><span class="ck">✓</span> Trato personal y cercano de verdad</li>
+        <li><span class="ck">✓</span> Comunidad multicultural de baile</li>
+        <li><span class="ck">✓</span> Un espacio lleno de alegría y aprendizaje</li>
+        <li><span class="ck">✓</span> Ambiente para expresarte a tu manera</li>
+        <li><span class="ck">✓</span> Un sitio donde te sientes seguro/a y en confianza</li>
+        <li><span class="ck">✓</span> Descuentos exclusivos con nuestros partners</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section id="opiniones">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="o_eye">Lo que dicen</span>
+      <h2 data-i18n="o_h2">No nos creas a nosotros</h2>
+      <p class="lead" data-i18n="o_lead">Léelo de quienes ya bailan con nosotros cada semana.</p>
+    </div>
+    <div class="testi-grid">
+      <div class="testi reveal"><div class="stars">★★★★★</div><p data-i18n="t1p">Un lugar mágico donde te hacen sentir como en casa desde el primer minuto. El trato humano mezclado con el baile es de las mejores sensaciones que puedes tener.</p><div class="who" data-i18n="t1w">— Alumna de salsa</div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p data-i18n="t2p">Explican muy bien y enseñan pasos desafiantes de forma amable y simpática. El grupo de compañeros tiene muy buen nivel y muy buen ambiente.</p><div class="who" data-i18n="t2w">— Alumno de bachata</div></div>
+      <div class="testi reveal"><div class="stars">★★★★★</div><p data-i18n="t3p">Para aprender salsa y bachata disfrutando en un ambiente alegre, no hay nada mejor en Barcelona. Los profes siempre están ahí para dar tips muy útiles.</p><div class="who" data-i18n="t3w">— Parte de la comunidad</div></div>
+    </div>
+  </div>
+</section>
+
+<section class="why" id="empezar">
+  <div class="wrap">
+    <div class="head reveal">
+      <span class="eyebrow" data-i18n="p_eye">Cómo empezar</span>
+      <h2 data-i18n="p_h2">Tres pasos y estás en la pista</h2>
+      <p class="lead" data-i18n="p_lead">Como en la salsa: <strong style="color:var(--crema);font-weight:600">1·2·3</strong> y a bailar. Empezar es más fácil de lo que crees.</p>
+    </div>
+    <div class="steps-grid">
+      <div class="step reveal"><div class="bt">1</div><h3 data-i18n="p1h">Escríbenos</h3><p data-i18n="p1p">Por WhatsApp o Instagram. Te decimos horarios, niveles y resolvemos cualquier duda al momento.</p></div>
+      <div class="step reveal"><div class="bt">2</div><h3 data-i18n="p2h">Ven a probar gratis</h3><p data-i18n="p2p">Tu primera clase es por nuestra cuenta. Vienes, bailas y sientes el ambiente sin compromiso.</p></div>
+      <div class="step reveal"><div class="bt">3</div><h3 data-i18n="p3h">Únete a la comunidad</h3><p data-i18n="p3p">Te apuntas, recibes tu camiseta de la escuela y empiezas a formar parte de la familia Que Rico.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="final" id="contacto">
+  <div class="spot a"></div>
+  <div class="wrap final-grid">
+    <div class="reveal">
+      <span class="eyebrow" data-i18n="ct_eye">Tu turno</span>
+      <h2 data-i18n="ct_h2">Tu primera clase corre de nuestra cuenta.</h2>
+      <p class="lead" data-i18n="ct_lead">Ven a probar salsa o bachata sin pagar nada. Solo trae ganas de pasártelo bien; del resto nos encargamos nosotros.</p>
+      <div class="cta-stack">
+        <a href="https://wa.me/34603625284?text=Hola!%20Quiero%20reservar%20mi%20clase%20de%20prueba%20gratis" class="btn wapp" target="_blank" rel="noopener" data-i18n="ct_wapp">💬 Reservar por WhatsApp</a>
+        <a href="https://www.instagram.com/quericodance/" class="btn ghost" target="_blank" rel="noopener" data-i18n="ct_insta">Síguenos en Instagram</a>
+      </div>
+    </div>
+    <div class="contact-card reveal">
+      <div class="row"><span class="ic">📍</span><span><span class="lbl" data-i18n="cl1">Dónde estamos</span>C/ Santa Magdalena 6, Barcelona</span></div>
+      <div class="row"><span class="ic">📞</span><span><span class="lbl" data-i18n="cl2">Teléfono</span><a href="tel:+34603625284">+34 603 62 52 84</a></span></div>
+      <div class="row"><span class="ic">✉️</span><span><span class="lbl" data-i18n="cl3">Email</span><a href="mailto:dancequerico@gmail.com">dancequerico@gmail.com</a></span></div>
+      <div class="row"><span class="ic">📸</span><span><span class="lbl" data-i18n="cl4">Instagram</span><a href="https://www.instagram.com/quericodance/" target="_blank" rel="noopener">@quericodance · 133K</a></span></div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <a href="#top" class="brand"><span class="dot"></span>Que Rico Dance</a>
+      <div class="foot-links">
+        <a href="cursos.html" data-i18n="f1">Cursos</a>
+        <a href="#escuela" data-i18n="f2">La escuela</a>
+        <a href="#empezar" data-i18n="f3">Cómo empezar</a>
+        <a href="#contacto" data-i18n="f4">Contacto</a>
+      </div>
+    </div>
+    <p class="copyright" data-i18n="f_copy">Escuela de salsa y bachata · Barcelona · 1·2·3 · 5·6·7 · Hecho con ritmo.</p>
+  </div>
+</footer>
+
+<script>
+  const header=document.getElementById('header');
+  const onScroll=()=>header.classList.toggle('scrolled',window.scrollY>30);
+  onScroll();window.addEventListener('scroll',onScroll,{passive:true});
+  const burger=document.getElementById('burger'),menu=document.getElementById('menu');
+  burger.addEventListener('click',()=>menu.classList.toggle('open'));
+  menu.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>menu.classList.remove('open')));
+  const io=new IntersectionObserver((es)=>{es.forEach((e,i)=>{if(e.isIntersecting){setTimeout(()=>e.target.classList.add('in'),i*60);io.unobserve(e.target);}});},{threshold:.14,rootMargin:'0px 0px -40px 0px'});
+  document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  const beats=[...document.querySelectorAll('#beatCount .b[data-i]')];
+  const reduce=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(!reduce && beats.length){let step=0;const seq=[0,1,2,3,4,5];setInterval(()=>{beats.forEach(b=>b.classList.remove('on'));beats[seq[step%seq.length]].classList.add('on');step++;},480);}
+
+  /* ---------- i18n ---------- */
+  const I18N={
+    es:{
+      _title:"Que Rico Dance · Salsa y Bachata en Barcelona",
+      n_cursos:"Cursos",n_escuela:"La escuela",n_opiniones:"Opiniones",n_empezar:"Cómo empezar",n_free:"Clase gratis",
+      h_eyebrow:"Salsa &amp; Bachata · Barcelona",
+      h_title:"Aprende a bailar<br><span class='ital'>como en casa.</span>",
+      h_lead:"Una escuela de ritmos latinos donde el baile es la excusa para desconectar de la rutina, soltar el cuerpo y hacer amigos de verdad. Sin presión, sin postureo. Solo música, técnica y muy buena energía.",
+      h_cta1:"Reserva tu clase gratis →",h_cta2:"Ver los cursos",h_beat:"Siente el ritmo",h_scroll:"Baja",
+      s1t:"en nuestra comunidad",s2t:"nacionalidades en clase",s3t:"estilos: salsa y bachata",s4n:"1ª",s4t:"clase siempre gratis",
+      w_eye:"Por qué bailar",w_h2:"El baile es la excusa. Lo que te llevas es otra cosa.",
+      w_lead:"Venir a bailar es la mejor forma de cuidar tu cabeza, tu cuerpo y tu vida social a la vez. Esto es lo que pasa cuando entras por la puerta.",
+      w1h:"Desconectas",w1p:"Una hora en la que el móvil, el trabajo y la lista de pendientes dejan de existir. Solo tú y la música.",
+      w2h:"Haces amigos",w2p:"Una comunidad multicultural donde se baila, se ríe y se sale. Llegas solo/a, te vas con gente.",
+      w3h:"Ganas confianza",w3p:"Rompes el miedo a moverte, ganas seguridad y descubres que tu cuerpo sabe más de lo que crees.",
+      w4h:"Te sientes bien",w4p:"Salud física, mental y emocional en la misma clase. Sales con más energía de la que entraste.",
+      c_eye:"Nuestros cursos",c_h2:"Elige tu ritmo",
+      c_lead:"Todas las clases están pensadas para el baile social: cómodo, progresivo y divertido. Trabajamos la pareja y también el movimiento individual. No hace falta venir acompañado/a.",
+      c1num:"01 / Salsa",c1h:"Salsa en línea",c1p:"Estilo Los Ángeles: elegante, técnico y muy vistoso. La pareja baila sobre una línea imaginaria, con giros, decoraciones de brazos y marcación clara de los tiempos fuertes.",
+      c1tags:"<span class='tag'>En línea</span><span class='tag'>Giros</span><span class='tag'>Técnica</span>",
+      c2num:"02 / Bachata",c2h:"Bachata fusión",c2p:"El estilo más bailado hoy. Mezcla la bachata moderna (figuras de brazos y giros) con la sensual (movimientos ondulados, respiración y cambios de peso). Ideal para empezar.",
+      c2tags:"<span class='tag'>Moderna</span><span class='tag'>Sensual</span><span class='tag'>Para empezar</span>",
+      c3num:"03 / Lady &amp; Body",c3h:"Lady Style",c3p:"Trabajo corporal, juego de brazos y secuencias para potenciar sensualidad, feminidad y seguridad interior. Mejora tu control, tu memoria y tu propio estilo en la pista.",
+      c3tags:"<span class='tag'>Corporal</span><span class='tag'>Empoderamiento</span><span class='tag'>Estilo propio</span>",
+      c_btn:"Ver horarios, precios y matrícula →",
+      e_eye:"La escuela",e_quote:"Aquí no solo se enseña a bailar. Se crea <span class='hl'>un lugar al que dan ganas de volver</span> cada semana.",
+      e_lead:"Que Rico Dance combina el baile, la parte humana y el bienestar personal. Karen y Gabriel reciben a cada persona desde el minuto uno con un trato cercano, paciente y profesional. Su metodología es distinta a la de otras escuelas de Barcelona: se aprende con una sonrisa, y eso hace que todo entre más fácil.",
+      e_found:"— Karen &amp; Gabriel · fundadores y profesores",
+      e_list:"<li><span class='ck'>✓</span> Trato personal y cercano de verdad</li><li><span class='ck'>✓</span> Comunidad multicultural de baile</li><li><span class='ck'>✓</span> Un espacio lleno de alegría y aprendizaje</li><li><span class='ck'>✓</span> Ambiente para expresarte a tu manera</li><li><span class='ck'>✓</span> Un sitio donde te sientes seguro/a y en confianza</li><li><span class='ck'>✓</span> Descuentos exclusivos con nuestros partners</li>",
+      o_eye:"Lo que dicen",o_h2:"No nos creas a nosotros",o_lead:"Léelo de quienes ya bailan con nosotros cada semana.",
+      t1p:"Un lugar mágico donde te hacen sentir como en casa desde el primer minuto. El trato humano mezclado con el baile es de las mejores sensaciones que puedes tener.",t1w:"— Alumna de salsa",
+      t2p:"Explican muy bien y enseñan pasos desafiantes de forma amable y simpática. El grupo de compañeros tiene muy buen nivel y muy buen ambiente.",t2w:"— Alumno de bachata",
+      t3p:"Para aprender salsa y bachata disfrutando en un ambiente alegre, no hay nada mejor en Barcelona. Los profes siempre están ahí para dar tips muy útiles.",t3w:"— Parte de la comunidad",
+      p_eye:"Cómo empezar",p_h2:"Tres pasos y estás en la pista",p_lead:"Como en la salsa: <strong style='color:var(--crema);font-weight:600'>1·2·3</strong> y a bailar. Empezar es más fácil de lo que crees.",
+      p1h:"Escríbenos",p1p:"Por WhatsApp o Instagram. Te decimos horarios, niveles y resolvemos cualquier duda al momento.",
+      p2h:"Ven a probar gratis",p2p:"Tu primera clase es por nuestra cuenta. Vienes, bailas y sientes el ambiente sin compromiso.",
+      p3h:"Únete a la comunidad",p3p:"Te apuntas, recibes tu camiseta de la escuela y empiezas a formar parte de la familia Que Rico.",
+      ct_eye:"Tu turno",ct_h2:"Tu primera clase corre de nuestra cuenta.",ct_lead:"Ven a probar salsa o bachata sin pagar nada. Solo trae ganas de pasártelo bien; del resto nos encargamos nosotros.",
+      ct_wapp:"💬 Reservar por WhatsApp",ct_insta:"Síguenos en Instagram",
+      cl1:"Dónde estamos",cl2:"Teléfono",cl3:"Email",cl4:"Instagram",
+      f1:"Cursos",f2:"La escuela",f3:"Cómo empezar",f4:"Contacto",f_copy:"Escuela de salsa y bachata · Barcelona · 1·2·3 · 5·6·7 · Hecho con ritmo."
+    },
+    en:{
+      _title:"Que Rico Dance · Salsa & Bachata in Barcelona",
+      n_cursos:"Courses",n_escuela:"The school",n_opiniones:"Reviews",n_empezar:"How to start",n_free:"Free class",
+      h_eyebrow:"Salsa &amp; Bachata · Barcelona",
+      h_title:"Learn to dance<br><span class='ital'>like family.</span>",
+      h_lead:"A Latin dance school where dancing is the excuse to switch off, loosen up and make real friends. No pressure, no showing off. Just music, technique and great energy.",
+      h_cta1:"Book your free class →",h_cta2:"See the courses",h_beat:"Feel the beat",h_scroll:"Scroll",
+      s1t:"in our community",s2t:"nationalities in class",s3t:"styles: salsa & bachata",s4n:"1st",s4t:"class always free",
+      w_eye:"Why dance",w_h2:"Dancing is the excuse. What you take home is something else.",
+      w_lead:"Coming to dance is the best way to look after your mind, body and social life at once. Here's what happens when you walk in.",
+      w1h:"You switch off",w1p:"An hour where your phone, work and to-do list stop existing. Just you and the music.",
+      w2h:"You make friends",w2p:"A multicultural community that dances, laughs and goes out together. Arrive alone, leave with friends.",
+      w3h:"You gain confidence",w3p:"Break the fear of moving, gain self-assurance and discover your body knows more than you think.",
+      w4h:"You feel good",w4p:"Physical, mental and emotional health in one class. You leave with more energy than you came with.",
+      c_eye:"Our courses",c_h2:"Pick your rhythm",
+      c_lead:"Every class is built for social dancing: comfortable, progressive and fun. We work on partnering and on individual movement too. No need to bring a partner.",
+      c1num:"01 / Salsa",c1h:"Salsa on line",c1p:"L.A. style: elegant, technical and eye-catching. The couple dances along an imaginary line, with turns, arm styling and clear marking of the strong beats.",
+      c1tags:"<span class='tag'>On line</span><span class='tag'>Turns</span><span class='tag'>Technique</span>",
+      c2num:"02 / Bachata",c2h:"Bachata fusion",c2p:"The most danced style today. It blends modern bachata (arm work and turns) with sensual (wave movements, breathing and weight changes). Ideal to start.",
+      c2tags:"<span class='tag'>Modern</span><span class='tag'>Sensual</span><span class='tag'>Beginner-friendly</span>",
+      c3num:"03 / Lady &amp; Body",c3h:"Lady Style",c3p:"Body work, arm styling and sequences to boost sensuality, femininity and inner confidence. Improve your control, memory and your own style on the floor.",
+      c3tags:"<span class='tag'>Body work</span><span class='tag'>Empowerment</span><span class='tag'>Own style</span>",
+      c_btn:"See timetable, prices & enrolment →",
+      e_eye:"The school",e_quote:"This isn't just about teaching dance. It's about creating <span class='hl'>a place you can't wait to come back to</span> every week.",
+      e_lead:"Que Rico Dance blends dancing, the human side and personal wellbeing. Karen and Gabriel welcome everyone from minute one with a warm, patient and professional approach. Their method is different from other schools in Barcelona: you learn with a smile, and that makes everything click.",
+      e_found:"— Karen &amp; Gabriel · founders and teachers",
+      e_list:"<li><span class='ck'>✓</span> Genuinely personal, close treatment</li><li><span class='ck'>✓</span> A multicultural dance community</li><li><span class='ck'>✓</span> A space full of joy and learning</li><li><span class='ck'>✓</span> Room to express yourself your way</li><li><span class='ck'>✓</span> A place where you feel safe and at ease</li><li><span class='ck'>✓</span> Exclusive discounts with our partners</li>",
+      o_eye:"What they say",o_h2:"Don't take our word for it",o_lead:"Hear it from those who already dance with us every week.",
+      t1p:"A magical place where they make you feel at home from the very first minute. The human warmth mixed with dancing is one of the best feelings you can have.",t1w:"— Salsa student",
+      t2p:"They explain really well and teach challenging steps in a kind, friendly way. The group has a great level and a great vibe.",t2w:"— Bachata student",
+      t3p:"To learn salsa and bachata while enjoying a cheerful atmosphere, there's nothing better in Barcelona. The teachers are always there with useful tips.",t3w:"— Part of the community",
+      p_eye:"How to start",p_h2:"Three steps and you're on the floor",p_lead:"Just like salsa: <strong style='color:var(--crema);font-weight:600'>1·2·3</strong> and you dance. Starting is easier than you think.",
+      p1h:"Message us",p1p:"On WhatsApp or Instagram. We'll tell you timetables, levels and answer any question right away.",
+      p2h:"Come try for free",p2p:"Your first class is on us. Come, dance and feel the vibe with no commitment.",
+      p3h:"Join the community",p3p:"Sign up, get your school T-shirt and become part of the Que Rico family.",
+      ct_eye:"Your turn",ct_h2:"Your first class is on us.",ct_lead:"Come try salsa or bachata for free. Just bring the will to have fun; we'll take care of the rest.",
+      ct_wapp:"💬 Book on WhatsApp",ct_insta:"Follow us on Instagram",
+      cl1:"Where we are",cl2:"Phone",cl3:"Email",cl4:"Instagram",
+      f1:"Courses",f2:"The school",f3:"How to start",f4:"Contact",f_copy:"Salsa & bachata school · Barcelona · 1·2·3 · 5·6·7 · Made with rhythm."
+    },
+    fr:{
+      _title:"Que Rico Dance · Salsa & Bachata à Barcelone",
+      n_cursos:"Cours",n_escuela:"L'école",n_opiniones:"Avis",n_empezar:"Commencer",n_free:"Cours gratuit",
+      h_eyebrow:"Salsa &amp; Bachata · Barcelone",
+      h_title:"Apprends à danser<br><span class='ital'>comme à la maison.</span>",
+      h_lead:"Une école de danses latines où la danse est le prétexte pour déconnecter, se lâcher et se faire de vrais amis. Sans pression, sans frime. Juste de la musique, de la technique et une super énergie.",
+      h_cta1:"Réserve ton cours gratuit →",h_cta2:"Voir les cours",h_beat:"Sens le rythme",h_scroll:"Défile",
+      s1t:"dans notre communauté",s2t:"nationalités en cours",s3t:"styles : salsa & bachata",s4n:"1er",s4t:"cours toujours gratuit",
+      w_eye:"Pourquoi danser",w_h2:"La danse est le prétexte. Ce que tu en retires est autre chose.",
+      w_lead:"Venir danser est la meilleure façon de prendre soin de ta tête, de ton corps et de ta vie sociale à la fois. Voici ce qui se passe quand tu entres.",
+      w1h:"Tu déconnectes",w1p:"Une heure où le téléphone, le travail et la liste de tâches n'existent plus. Juste toi et la musique.",
+      w2h:"Tu te fais des amis",w2p:"Une communauté multiculturelle qui danse, rit et sort ensemble. Tu arrives seul·e, tu repars accompagné·e.",
+      w3h:"Tu gagnes en confiance",w3p:"Tu brises la peur de bouger, tu gagnes en assurance et tu découvres que ton corps en sait plus que tu crois.",
+      w4h:"Tu te sens bien",w4p:"Santé physique, mentale et émotionnelle dans le même cours. Tu repars avec plus d'énergie qu'en arrivant.",
+      c_eye:"Nos cours",c_h2:"Choisis ton rythme",
+      c_lead:"Tous les cours sont pensés pour la danse sociale : confortable, progressif et amusant. On travaille le couple et aussi le mouvement individuel. Pas besoin de venir accompagné·e.",
+      c1num:"01 / Salsa",c1h:"Salsa en ligne",c1p:"Style Los Angeles : élégant, technique et spectaculaire. Le couple danse sur une ligne imaginaire, avec tours, jeux de bras et un marquage net des temps forts.",
+      c1tags:"<span class='tag'>En ligne</span><span class='tag'>Tours</span><span class='tag'>Technique</span>",
+      c2num:"02 / Bachata",c2h:"Bachata fusion",c2p:"Le style le plus dansé aujourd'hui. Il mêle la bachata moderne (jeux de bras et tours) à la sensuelle (ondulations, respiration et transferts de poids). Idéal pour débuter.",
+      c2tags:"<span class='tag'>Moderne</span><span class='tag'>Sensuelle</span><span class='tag'>Pour débuter</span>",
+      c3num:"03 / Lady &amp; Body",c3h:"Lady Style",c3p:"Travail corporel, jeux de bras et séquences pour développer sensualité, féminité et confiance intérieure. Améliore ton contrôle, ta mémoire et ton propre style sur la piste.",
+      c3tags:"<span class='tag'>Travail corporel</span><span class='tag'>Empowerment</span><span class='tag'>Style perso</span>",
+      c_btn:"Voir horaires, tarifs et inscription →",
+      e_eye:"L'école",e_quote:"Ici, on n'apprend pas seulement à danser. On crée <span class='hl'>un lieu où l'on a envie de revenir</span> chaque semaine.",
+      e_lead:"Que Rico Dance allie la danse, l'humain et le bien-être personnel. Karen et Gabriel accueillent chacun dès la première minute avec une approche chaleureuse, patiente et professionnelle. Leur méthode est différente des autres écoles de Barcelone : on apprend le sourire aux lèvres, et tout devient plus simple.",
+      e_found:"— Karen &amp; Gabriel · fondateurs et professeurs",
+      e_list:"<li><span class='ck'>✓</span> Un accueil vraiment personnel et chaleureux</li><li><span class='ck'>✓</span> Une communauté de danse multiculturelle</li><li><span class='ck'>✓</span> Un espace plein de joie et d'apprentissage</li><li><span class='ck'>✓</span> De la place pour t'exprimer à ta façon</li><li><span class='ck'>✓</span> Un lieu où tu te sens en sécurité et en confiance</li><li><span class='ck'>✓</span> Des réductions exclusives avec nos partenaires</li>",
+      o_eye:"Ce qu'ils disent",o_h2:"Ne nous crois pas sur parole",o_lead:"Écoute celles et ceux qui dansent déjà avec nous chaque semaine.",
+      t1p:"Un endroit magique où l'on te met à l'aise dès la première minute. La chaleur humaine mêlée à la danse est l'une des plus belles sensations qui soient.",t1w:"— Élève de salsa",
+      t2p:"Ils expliquent très bien et enseignent des pas exigeants avec gentillesse. Le groupe a un super niveau et une super ambiance.",t2w:"— Élève de bachata",
+      t3p:"Pour apprendre la salsa et la bachata dans une ambiance joyeuse, il n'y a rien de mieux à Barcelone. Les profs sont toujours là avec des conseils utiles.",t3w:"— Membre de la communauté",
+      p_eye:"Comment commencer",p_h2:"Trois pas et te voilà sur la piste",p_lead:"Comme en salsa : <strong style='color:var(--crema);font-weight:600'>1·2·3</strong> et on danse. Commencer est plus simple que tu ne crois.",
+      p1h:"Écris-nous",p1p:"Sur WhatsApp ou Instagram. On te donne les horaires, les niveaux et on répond à toutes tes questions tout de suite.",
+      p2h:"Viens essayer gratuitement",p2p:"Ton premier cours est offert. Tu viens, tu danses et tu sens l'ambiance sans engagement.",
+      p3h:"Rejoins la communauté",p3p:"Tu t'inscris, tu reçois ton t-shirt de l'école et tu rejoins la famille Que Rico.",
+      ct_eye:"À toi de jouer",ct_h2:"Ton premier cours est pour nous.",ct_lead:"Viens essayer la salsa ou la bachata gratuitement. Apporte juste l'envie de t'amuser ; on s'occupe du reste.",
+      ct_wapp:"💬 Réserver sur WhatsApp",ct_insta:"Suis-nous sur Instagram",
+      cl1:"Où nous sommes",cl2:"Téléphone",cl3:"E-mail",cl4:"Instagram",
+      f1:"Cours",f2:"L'école",f3:"Commencer",f4:"Contact",f_copy:"École de salsa & bachata · Barcelone · 1·2·3 · 5·6·7 · Fait avec rythme."
+    }
+  };
+  function setLang(lang){
+    const dict=I18N[lang]||I18N.es;
+    document.documentElement.lang=lang;
+    if(dict._title) document.title=dict._title;
+    document.querySelectorAll('[data-i18n]').forEach(el=>{
+      const v=dict[el.getAttribute('data-i18n')];
+      if(v!=null) el.innerHTML=v;
+    });
+    document.querySelectorAll('.flag').forEach(f=>f.classList.toggle('active',f.dataset.lang===lang));
+    try{localStorage.setItem('qrd_lang',lang);}catch(e){}
+  }
+  let initial='es';
+  try{initial=localStorage.getItem('qrd_lang')||'es';}catch(e){}
+  if(!I18N[initial])initial='es';
+  setLang(initial);
+  document.querySelectorAll('.flag').forEach(f=>f.addEventListener('click',()=>setLang(f.dataset.lang)));
+</script>
+</body>
+</html>
